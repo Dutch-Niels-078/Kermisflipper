@@ -1,8 +1,8 @@
 -- Kermisflipper: plak dit hele bestand in Supabase > SQL Editor en klik op Run.
 -- Pas eerst op de regel hieronder de pincode aan (4 cijfers).
 create table if not exists public.kf_pin (pin text not null);
-delete from public.kf_pin;
-insert into public.kf_pin values ('0000');   -- <== JOUW PINCODE
+insert into public.kf_pin select '0000'     -- <== JOUW PINCODE (blijft staan als je dit bestand nog eens uitvoert)
+where not exists (select 1 from public.kf_pin);
 
 create table if not exists public.kf_scores (
   theme text not null check (theme in ('snoep','rad','spook','circus','bots','olie')),
@@ -55,6 +55,18 @@ begin
   return 'ok';
 end $$;
 
+-- totaal: ieders beste score per kraam bij elkaar opgeteld
+create or replace function public.kf_total(p_pin text) returns json
+language plpgsql security definer set search_path = public as $$
+declare s text := kf_check(p_pin);
+begin
+  if s <> 'ok' then return json_build_object('status', s); end if;
+  return json_build_object('status', 'ok', 'list', coalesce((select json_agg(t) from (
+    select max(name) as n, sum(score) as s, bool_or(slow) as slow from kf_scores group by name_key order by sum(score) desc limit 10) t), '[]'::json));
+end $$;
+
+revoke all on function public.kf_total(text) from public;
+grant execute on function public.kf_total(text) to anon;
 revoke all on function public.kf_check(text), public.kf_top(text,text), public.kf_add(text,text,text,integer,boolean) from public;
 grant usage on schema public to anon;
 grant execute on function public.kf_check(text), public.kf_top(text,text), public.kf_add(text,text,text,integer,boolean) to anon;
