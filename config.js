@@ -1,5 +1,5 @@
-// Vul deze twee regels in met de gegevens uit Supabase (knop "Connect" bovenaan je project).
+// Gegevens uit Supabase. De publishable key mag openbaar zijn; zet hier nooit de secret key.
 window.KF_CONFIG = {
-  url: 'https://JOUW-PROJECT.supabase.co',
-  key: 'sb_publishable_VUL-HIER-IN'
+  url: 'https://qpzyhtyvnnnzniycmwbx.supabase.co',
+  key: 'sb_publishable_ub0Dcoo-waBFZs2dAYGnfw_ZfMDAkhs'
 };
