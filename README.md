@@ -1,6 +1,6 @@
 # Kermisflipper
 
-Flipperkast in kermisstijl met zes kramen en highscores per kraam.
+Flipperkast in kermisstijl met zes skins en één highscorelijst.
 
 Zolang `config.js` niet is ingevuld, blijven de highscores op het apparaat van de speler.
 
